@@ -4,7 +4,7 @@
 
 A personal Java/Spring Boot integration project connecting a communication-style workflow to HubSpot CRM. Synchronize contacts, update selected fields, receive signed CRM events and match a **simulated** incoming caller to a tenant's contacts.
 
-**This is portfolio work, not professional CRM employment or a Telavox integration.** Calls and the local CRM fixture are synthetic. The HubSpot HTTP adapter is implemented and exercised against an HTTP fixture. A live HubSpot installation requires your own OAuth application, client credentials and developer test account; no live account validation is claimed.
+**This is portfolio work, not professional CRM employment .** Calls and the local CRM fixture are synthetic. The HubSpot HTTP adapter is implemented and exercised against an HTTP fixture. A live HubSpot installation requires your own OAuth application, client credentials and developer test account; no live account validation is claimed.
 
 ## What works
 
