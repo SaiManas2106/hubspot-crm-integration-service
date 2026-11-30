@@ -30,6 +30,20 @@ jobs:
           TEST_DB_PASSWORD: ci-only-ephemeral-password
       - run: python3 scripts/smoke.py
       - run: docker build -t crm-call-bridge:ci .
+      - name: Run non-root container and check health
+        run: |
+          docker run --name crm-smoke -d -p 127.0.0.1:8080:8080 \
+            -e BIND_ADDRESS=0.0.0.0 \
+            -e TENANT_A_PASSWORD=container-test-password-a \
+            -e TENANT_B_PASSWORD=container-test-password-b \
+            -e TOKEN_ENCRYPTION_KEY=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= \
+            crm-call-bridge:ci
+          curl --retry 25 --retry-connrefused --retry-delay 1 --fail http://localhost:8080/health
+          curl --fail -u tenant-a:container-test-password-a http://localhost:8080/api/status
+          test "$(docker inspect --format '{{.Config.User}}' crm-smoke)" = '10001'
+      - name: Stop test container
+        if: always()
+        run: docker rm -f crm-smoke || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:

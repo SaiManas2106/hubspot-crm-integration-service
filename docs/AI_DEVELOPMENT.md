@@ -9,6 +9,7 @@ This personal project was developed with Codex assistance. It is not evidence of
 3. The first webhook receiver read headers through a case-sensitive map. Canonical and lowercase header spellings did not agree. It now uses `HttpHeaders`, and the tests send standard mixed-case HubSpot headers.
 4. Database access through a Spring repository proxy exposed an uninitialized proxy field when another bean accessed it directly. Calls now go through the repository's accessor method.
 5. H2's PostgreSQL mode did not accept the original targeted conflict syntax. The inbox uses the portable `ON CONFLICT DO NOTHING` form, while contact/token upserts use the explicitly documented single-instance update/insert approach.
+6. During image review, the non-root runtime user needed a writable directory for the default H2 database. The image now explicitly creates and assigns that directory. CI starts the image, checks database-backed health and authenticated status, and verifies its configured non-root UID.
 
 ## Checks before accepting generated code
 
