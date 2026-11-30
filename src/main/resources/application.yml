@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: hubspot-crm-integration-service
+  datasource:
+    url: ${DB_URL:jdbc:h2:file:./data/crm;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE}
+    username: ${DB_USER:sa}
+    password: ${DB_PASSWORD:}
+  sql:
+    init:
+      mode: always
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+server:
+  address: ${BIND_ADDRESS:127.0.0.1}
+  servlet:
+    session:
+      cookie:
+        http-only: true
+        same-site: lax
+  error:
+    include-message: never
+hubspot:
+  api-base: ${HUBSPOT_API_BASE:https://api.hubapi.com}
+  authorize-url: ${HUBSPOT_AUTHORIZE_URL:https://app.hubspot.com/oauth/authorize}
+  token-url: ${HUBSPOT_TOKEN_URL:https://api.hubspot.com/oauth/v3/token}
+  client-id: ${HUBSPOT_CLIENT_ID:}
+  client-secret: ${HUBSPOT_CLIENT_SECRET:}
+  redirect-uri: ${HUBSPOT_REDIRECT_URI:http://localhost:8080/oauth/callback}
+  webhook-url: ${HUBSPOT_WEBHOOK_URL:http://localhost:8080/webhooks/hubspot}
+  signature-version: ${HUBSPOT_SIGNATURE_VERSION:v3}
+app:
+  tenant-a-password: ${TENANT_A_PASSWORD}
+  tenant-b-password: ${TENANT_B_PASSWORD}
+  encryption-key: ${TOKEN_ENCRYPTION_KEY}

@@ -1,0 +1,10 @@
+target/
+.env
+.env.*
+!.env.example
+data/
+.idea/
+*.log
+
+__pycache__/
+*.pyc
